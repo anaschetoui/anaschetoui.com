@@ -99,7 +99,8 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" /></noscript>
     <style>
       :root {
         color-scheme: light dark;
@@ -3313,9 +3314,19 @@
       @media (max-width: 380px) {
         .topbar { padding-inline: 16px; }
       }
+      .skip-link {
+        position: absolute; top: 10px; left: 10px; z-index: 100;
+        padding: 10px 16px; border-radius: 6px;
+        background: var(--ink); color: var(--bg);
+        font-size: 14px; font-weight: 600; text-decoration: none;
+        transform: translateY(-300%);
+      }
+      .skip-link:focus-visible { transform: none; }
+      main:focus { outline: none; }
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
     <div class="page" id="top">
       <header class="topbar">
@@ -3332,6 +3343,7 @@
         </nav>
       </header>
 
+      <main id="main" tabindex="-1">
       <div class="hero">
         <div class="hero-copy">
           <p class="current-position">Current position / Unit 11 — OOP Applications</p>
@@ -3780,6 +3792,7 @@ _________________________________</pre>
           </div>
         </div>
       </section>
+      </main>
 
       <footer>
         <div class="footer-top">
