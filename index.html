@@ -3296,6 +3296,23 @@
         .tree-panel[data-reveal]:not(.in) .tree-group-label { opacity: 1; }
         .tree-unit:focus-visible .tree-node, .crown-pill:focus-visible { transform: none; }
       }
+
+      /* ================= full-width header =================
+         The topbar lives inside the centred .page column, so stretch
+         its background + bottom border edge-to-edge while padding the
+         nav back into alignment with the page content. Uses the theme
+         variables, so light and dark both span the full width. */
+      .topbar {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding-inline: max(24px, calc((100vw - 1120px) / 2));
+      }
+      @media (max-width: 600px) {
+        .topbar { padding-inline: 20px; }
+      }
+      @media (max-width: 380px) {
+        .topbar { padding-inline: 16px; }
+      }
     </style>
   </head>
   <body>
