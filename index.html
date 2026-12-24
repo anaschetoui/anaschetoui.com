@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <title>Anas Chetoui — Programming Portfolio</title>
-    <meta name="description" content="Anas Chetoui is a programming student from Morocco building in C++. See his Bank System, ATM, Math Game and Stone-Paper-Scissor projects, his 24-unit roadmap, and contact links." />
+    <meta name="description" content="Anas Chetoui (also written Anass Chetoui, انس شتوي) is a programming student from Morocco building in C++. See his Bank System and other projects, his 24-unit roadmap, and contact links." />
     <meta name="author" content="Anas Chetoui" />
+    <meta name="keywords" content="Anas Chetoui, اناس شتوي, انس شتوي, انس الشتوي, Anass Chetoui, anaschetouii, Chetoui Anas, Chetoui" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#f6f1e6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#151713" media="(prefers-color-scheme: dark)" />
@@ -16,13 +17,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Anas Chetoui" />
     <meta property="og:title" content="Anas Chetoui — Programming Portfolio" />
-    <meta property="og:description" content="Anas Chetoui is a programming student from Morocco building in C++. See his Bank System and other projects, his 24-unit roadmap, and contact links." />
+    <meta property="og:description" content="Anas Chetoui (also written Anass Chetoui, انس شتوي) is a programming student from Morocco building in C++. See his Bank System and other projects, his 24-unit roadmap, and contact links." />
     <meta property="og:url" content="https://anaschetoui.com/" />
     <meta property="og:image" content="https://anaschetoui.com/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Anas Chetoui — Programming Portfolio, Morocco, C++, Bank System" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_MA" />
     <meta property="profile:first_name" content="Anas" />
     <meta property="profile:last_name" content="Chetoui" />
     <meta property="profile:username" content="anaschetoui" />
@@ -30,7 +32,7 @@
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Anas Chetoui — Programming Portfolio" />
-    <meta name="twitter:description" content="Anas Chetoui is a programming student from Morocco building in C++. See his Bank System and other projects, his 24-unit roadmap, and contact links." />
+    <meta name="twitter:description" content="Anas Chetoui (also written Anass Chetoui, انس شتوي) is a programming student from Morocco building in C++. See his Bank System and other projects, his 24-unit roadmap, and contact links." />
     <meta name="twitter:image" content="https://anaschetoui.com/assets/og-image.png" />
     <meta name="twitter:image:alt" content="Anas Chetoui — Programming Portfolio, Morocco, C++, Bank System" />
 
@@ -48,18 +50,19 @@
           "@type": "Person",
           "@id": "https://anaschetoui.com/#anas-chetoui",
           "name": "Anas Chetoui",
+          "alternateName": ["اناس شتوي", "انس شتوي", "انس الشتوي", "Anass Chetoui", "anaschetouii", "Chetoui Anas", "Chetoui"],
           "givenName": "Anas",
           "familyName": "Chetoui",
           "url": "https://anaschetoui.com/",
           "image": "https://anaschetoui.com/assets/og-image.png",
-          "description": "Anas Chetoui is an English Studies student from Morocco learning programming on his own, currently building the Bank System in C++ in Unit 11: OOP Applications.",
+          "description": "Anas Chetoui (also written Anass Chetoui, انس شتوي) is an English Studies student from Morocco learning programming on his own, currently building the Bank System in C++ in Unit 11: OOP Applications.",
           "nationality": { "@type": "Country", "name": "Morocco" },
           "homeLocation": { "@type": "Country", "name": "Morocco" },
           "knowsAbout": ["C++", "Object-Oriented Programming", "Programming"],
           "sameAs": [
             "https://github.com/anaschetoui",
             "https://www.linkedin.com/in/anaschetoui",
-            "https://www.instagram.com/anaschetouii"
+            "https://www.instagram.com/anaschetouii/"
           ]
         },
         {
@@ -2261,6 +2264,7 @@
       }
       .about-intro strong { color: var(--accent); font-weight: 600; }
       .about-sub { margin: 22px 0 0; color: var(--muted); font-size: 17px; max-width: 58ch; }
+      .about-aka { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
       .journal-compact { margin-top: 56px; }
 
       /* contact platforms: GitHub · LinkedIn · Instagram */
@@ -3709,6 +3713,7 @@ _________________________________</pre>
             <section id="about" aria-labelledby="about-h">
         <div class="sec-head"><h2 id="about-h">About me</h2></div>
         <p class="about-intro">I&rsquo;m <strong>Anas Chetoui</strong> from Morocco. I&rsquo;m an English Studies student, and I&rsquo;m learning programming on my own.</p>
+        <p class="about-aka">Also written <span lang="ar" dir="rtl">انس شتوي</span> &middot; Anass Chetoui</p>
         <p class="about-sub">Right now I&rsquo;m in Unit 11 of a 24-unit roadmap, building C++ projects &mdash; currently the Bank System.</p>
       </section>
 
@@ -5742,7 +5747,7 @@ _________________________________</pre>
         var targets = document.querySelectorAll(
           ".sec-head, .featured-head, .workbench, .features li, " +
           ".version-history, .other, .proj, .road-head, .tree-panel, " +
-          ".tree-level, .tree-crown, .about-intro, .about-sub, .contact-links a"
+          ".tree-level, .tree-crown, .about-intro, .about-aka, .about-sub, .contact-links a"
         );
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
