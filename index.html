@@ -3323,6 +3323,28 @@
       }
       .skip-link:focus-visible { transform: none; }
       main:focus { outline: none; }
+
+      /* ================= CMD swipe fix (touch) =================
+         The black CMD screen is a fixed-height box with its own
+         vertical scrollbar, so a swipe starting on it scrolled
+         inside the box (and overscroll-behavior: contain stopped
+         it chaining to the page) — the page only moved if you
+         swiped outside the box. On touch devices the screen no
+         longer scrolls vertically by hand: a vertical swipe
+         scrolls the page, a horizontal swipe still scrolls wide
+         console lines sideways, and tapping still opens the
+         keyboard. New output still auto-scrolls to the bottom
+         (render() sets scrollTop, which works with overflow-y:
+         hidden). Desktop keeps the inner scrollbar as before. */
+      @media (pointer: coarse) {
+        .cmd-screen {
+          overflow-y: hidden;
+          overflow-x: auto;
+          touch-action: pan-x pan-y;
+          overscroll-behavior-x: contain;
+          overscroll-behavior-y: auto;
+        }
+      }
     </style>
   </head>
   <body>
