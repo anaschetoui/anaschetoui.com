@@ -4023,9 +4023,9 @@ _________________________________</pre>
             ctx.font = '100px Consolas, "Cascadia Mono", "Cascadia Code", "Courier New", monospace';
             ratio = ctx.measureText("MMMMMMMMMM").width / 1000;
           } catch (e) { /* keep the estimate */ }
-          var size = w / (74 * ratio);
+          var size = w / (120 * ratio);
           if (size > 14) size = 14;
-          if (size < 10.5) size = 10.5;
+          if (size < 7.5) size = 7.5;
           screen.style.fontSize = size + "px";
         }
         window.addEventListener("resize", fitCmd);
