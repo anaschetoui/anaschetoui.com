@@ -4327,7 +4327,7 @@ _________________________________</pre>
 
         async function showAddClientScreen() {
           if (!checkAccess(PERM.addClient)) return;
-          drawHeader("   Add New Client");
+          drawHeader("   Add New User");
           print(tb(5) + "Enter Account Number: ");
           var account = await readString();
           while (findClient(account)) {
@@ -4338,7 +4338,7 @@ _________________________________</pre>
           await readClientInfo(client);
           clients.push(client);
           cls();
-          drawHeader("   Add New Client");
+          drawHeader("   Add New User");
           print("\n" + tb(5) + "Account Addeded Successfully\n\n");
           printClientCard(client);
         }
@@ -4420,7 +4420,7 @@ _________________________________</pre>
           print("\n\n");
           printClientCard40(client);
           print(sp(37) + "Enter Deposit Amount: ");
-          var amount = await readDouble();
+          var amount = await readDouble(); while (amount <= 0) { print(sp(37) + "Enter a Positive Amount: "); amount = await readDouble(); }
           print(sp(30) + "Are you sure do you want to confirm this transaction [Y/N]: ");
           var answer = await readChar();
           if (answer === "Y" || answer === "y") {
@@ -4439,7 +4439,7 @@ _________________________________</pre>
           print("\n\n");
           printClientCard40(client);
           print(sp(37) + "Enter Withraw Amount: ");
-          var amount = await readDouble();
+          var amount = await readDouble(); while (amount <= 0) { print(sp(37) + "Enter a Positive Amount: "); amount = await readDouble(); }
           print(sp(30) + "Are you sure do you want to confirm this transaction [Y/N]: ");
           var answer = await readChar();
           if (answer === "Y" || answer === "y") {
@@ -4512,8 +4512,8 @@ _________________________________</pre>
           var client2 = findClient(account2);
           printTransferCard(client2);
           print("\n" + tb(5) + "Enter Transfer Amount: ");
-          var amount = await readDouble();
-          while (amount > client1.balance) {
+          var amount = await readDouble(); while (amount <= 0) { print(sp(37) + "Enter a Positive Amount: "); amount = await readDouble(); }
+          while (amount <= 0 || amount > client1.balance) {
             print("\n" + tb(5) + "Amount Exceeds the available Balance.\n" +
               tb(5) + "Enter another Amount: ");
             amount = await readDouble();
@@ -4534,17 +4534,17 @@ _________________________________</pre>
 
         function showTransferLogScreen() {
 			drawHeader("Transfer Log Screen", "(" + transferRecords.length + ") Record(s).");
-			print(tb(2) + "-".repeat(95) + "\n");
+			print(tb(2) + "-".repeat(96) + "\n");
 			if (transferRecords.length > 0) {
-				print(tb(2) + "| " + setw("Date/Time", 20) + "| " + setw("S.Acc", 10) + "| " + setw("D.Acc", 10) + "| " + setw("Amount", 10) + "| " + setw("S.Blance", 10) + "| " + setw("D.Blance", 10) + "| " + setw("User", 10) + "|\n");
-				print(tb(2) + "-".repeat(95) + "\n");
+				print(tb(2) + "| " + setw("Date/Time", 21) + "| " + setw("S.Acc", 10) + "| " + setw("D.Acc", 10) + "| " + setw("Amount", 10) + "| " + setw("S.Blance", 10) + "| " + setw("D.Blance", 10) + "| " + setw("User", 10) + "|\n");
+				print(tb(2) + "-".repeat(96) + "\n");
 				transferRecords.forEach(function (r) {
-					print(tb(2) + "| " + setw(r.date, 20) + "| " + setw(r.source, 10) + "| " + setw(r.destination, 10) + "| " + setw(num(r.amount), 10) + "| " + setw(num(r.sourceBalance), 10) + "| " + setw(num(r.destinationBalance), 10) + "| " + setw(r.username, 10) + "|\n");
+					print(tb(2) + "| " + setw(r.date, 21) + "| " + setw(r.source, 10) + "| " + setw(r.destination, 10) + "| " + setw(num(r.amount), 10) + "| " + setw(num(r.sourceBalance), 10) + "| " + setw(num(r.destinationBalance), 10) + "| " + setw(r.username, 10) + "|\n");
 				});
 			} else {
-				print(tb(2) + "| " + setw("", 27) + "No Transfers Available In the System!" + setw("", 28) + "|\n");
+				print(tb(2) + "| " + setw("", 28) + "No Transfers Available In the System!" + setw("", 28) + "|\n");
 			}
-			print(tb(2) + "-".repeat(95) + "\n");
+			print(tb(2) + "-".repeat(96) + "\n");
 		}
 
 		async function showTransactionsScreen() {
@@ -4632,8 +4632,8 @@ _________________________________</pre>
           await readUserInfo(user);
           users.push(user);
           cls();
-          drawHeader("   Add New Client");
-          print("\n" + tb(5) + "Account Addeded Successfully\n\n");
+          drawHeader("   Add New User");
+          print("\n" + tb(5) + "User Addeded Successfully\n\n");
           printUserCard(user);
         }
 
@@ -5144,7 +5144,7 @@ _________________________________</pre>
               "| " + setw(num(c.balance), 12) + "|\n");
           });
           print("-".repeat(59) + "\n");
-          print("\t     Total Balances = " + total.toFixed(6) + "\n");
+          print("\t     Total Balances = " + num(total) + "\n");
         }
         function transactionsMenuScreen() {
           header32("Transactions Menu");
@@ -5192,11 +5192,11 @@ _________________________________</pre>
           }
           async function readPIN(message) {
             print(message);
-            var pin = await readIntRaw();
-            while (isNaN(pin) || String(pin).length !== 4) {
+            var pin = await readWordLine();
+            while (!/^\d{4}$/.test(pin)) {
               print("PIN must be a 4-digit number and Digits.\n");
               print(message);
-              pin = await readIntRaw();
+              pin = await readWordLine();
             }
             return String(pin);
           }
@@ -5250,7 +5250,7 @@ _________________________________</pre>
                 print("      [9] Exit\n");
                 print("=".repeat(30) + "\n");
                 print("Your Balance : " + num(current.balance) + "\n");
-                var choice = await readOptionATM("Choose from [1 to 8]:  ", 9);
+                var choice = await readOptionATM("Choose from [1 to 9]:  ", 9);
                 if (choice !== 9) {
                   var withdraw = [20, 50, 100, 200, 400, 600, 800, 1000][choice - 1];
                   if (current.balance < withdraw) {
@@ -5327,8 +5327,8 @@ _________________________________</pre>
             print("\nPIN Code       : " + c.pin);
             print("\nFull Name      : " + c.name);
             print("\nPhone Number   : " + c.phone);
-            /* his code prints the account number here, not the balance */
-            print("\nAccount Balance: " + c.account);
+            /* fixed: show the balance, not the account number */
+            print("\nAccount Balance: " + num(c.balance));
             print("\n");
           }
           async function readNewClientV1(checkList) {
@@ -5416,7 +5416,7 @@ _________________________________</pre>
                 print("\nAre you really sure do you want to edit this client (Y/N): ");
                 var updAnswer = await readChar();
                 if (updAnswer === "Y" || updAnswer === "y") {
-                  var updated = await readNewClientV1(data);
+                  var updated = await readNewClientV1(data.filter(function(c) { return c !== client; }));
                   data[data.indexOf(client)] = updated;
                   print("Update Account successfully.\n");
                 }
