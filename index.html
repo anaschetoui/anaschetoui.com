@@ -4199,7 +4199,7 @@ _________________________________</pre>
         var PERM = { all: -1, showClients: 1, addClient: 2, deleteClient: 4, updateClient: 8,
           findClient: 16, transactions: 32, manageUsers: 64, loginRegister: 128 };
 
-        var clients, users, loginRecords, currentUser;
+        var clients, users, loginRecords, transferRecords, currentUser;
         function resetBankData() {
           clients = [
             { first: "Ahmed", last: "Benali", email: "ahmed@mail.com", phone: "0612345678", account: "1001", pin: "1234", balance: 5000 },
@@ -4211,6 +4211,7 @@ _________________________________</pre>
             { first: "Demo", last: "User", email: "user@mail.com", phone: "0611111111", username: "user", password: "1234", permissions: PERM.showClients + PERM.findClient }
           ];
           loginRecords = [];
+			transferRecords = [];
           currentUser = null;
         }
         function fullName(p) { return p.first + " " + p.last; }
@@ -4521,7 +4522,8 @@ _________________________________</pre>
           var answer = await readChar();
           if (answer === "Y" || answer === "y") {
             client1.balance -= amount;
-            client2.balance += amount;
+				client2.balance += amount;
+				transferRecords.push({ date: systemTime(), source: account1, destination: account2, amount: amount, sourceBalance: client1.balance, destinationBalance: client2.balance, username: currentUser.username });
             cls();
             drawHeader(" Transfer Screen");
             print(tb(5) + "Transer done successfully\n");
@@ -4530,21 +4532,36 @@ _________________________________</pre>
           }
         }
 
-        async function showTransactionsScreen() {
+        function showTransferLogScreen() {
+			drawHeader("Transfer Log Screen", "(" + transferRecords.length + ") Record(s).");
+			print(tb(2) + "-".repeat(95) + "\n");
+			if (transferRecords.length > 0) {
+				print(tb(2) + "| " + setw("Date/Time", 20) + "| " + setw("S.Acc", 10) + "| " + setw("D.Acc", 10) + "| " + setw("Amount", 10) + "| " + setw("S.Blance", 10) + "| " + setw("D.Blance", 10) + "| " + setw("User", 10) + "|\n");
+				print(tb(2) + "-".repeat(95) + "\n");
+				transferRecords.forEach(function (r) {
+					print(tb(2) + "| " + setw(r.date, 20) + "| " + setw(r.source, 10) + "| " + setw(r.destination, 10) + "| " + setw(num(r.amount), 10) + "| " + setw(num(r.sourceBalance), 10) + "| " + setw(num(r.destinationBalance), 10) + "| " + setw(r.username, 10) + "|\n");
+				});
+			} else {
+				print(tb(2) + "| " + setw("", 27) + "No Transfers Available In the System!" + setw("", 28) + "|\n");
+			}
+			print(tb(2) + "-".repeat(95) + "\n");
+		}
+
+		async function showTransactionsScreen() {
           if (!checkAccess(PERM.transactions)) return;
           for (;;) {
             cls();
             drawHeader("\tTrasnsactions");
             menuBox("\t\tTrasnsactions Menu",
-              ["[1] Deposit.", "[2] Withraw.", "[3] Total Balances.", "[4] Transfer.", "[5] Main Menu."],
-              "Choose what do you want to do [1 to 5]: ");
-            var option = await readShortBetween(1, 5);
-            if (option === 5) return;
+              ["[1] Deposit.", "[2] Withraw.", "[3] Total Balances.", "[4] Transfer.", "[5] Transfer Log.", "[6] Main Menu."],
+              "Choose what do you want to do [1 to 6]: ");
+            var option = await readShortBetween(1, 6);
+            if (option === 6) return;
             cls();
             if (option === 1) await showDepositScreen();
             else if (option === 2) await showWithrawScreen();
             else if (option === 3) showTotalBalances();
-            else if (option === 4) await showTransferScreen();
+            else if (option === 4) await showTransferScreen(); else if (option === 5) showTransferLogScreen();
             print("\n" + setw("", 30) + "Press Any Button to Go Back to Transactions Menu....");
             await pressAnyKey();
           }
